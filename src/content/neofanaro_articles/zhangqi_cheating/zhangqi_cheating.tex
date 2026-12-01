@@ -1,0 +1,107 @@
+% Transcribed from https://neofanaro.io/articles/zhangqi-cheating
+\articleChapter{Zhangqi's ``36\% of Fox 8d are AI cheaters; 22\% for 7d''}{Zhangqi's "36 of Fox 8d are AI cheaters; 22 for 7d"}{zhangqi-cheating}{2026-10-24}
+
+Once again thanks to Alexandre Amaro 8d Fox\srcnote{https://www.foxwq.com/}, recently I was introduced to Zhangqi\srcnote{https://zhangqi.com.cn/}, yet another Go platform for AI analysis, similar to Golaxy\srcnote{https://19x19.com/} or AI Sensei\srcnote{https://ai-sensei.com/}.
+
+But Zhangqi offers a feature which truly sets it apart: it can estimate your rank from the quality of your moves. AI Sensei, much like KaTrain\srcnote{https://github.com/sanderland/katrain}, does offer a ``Performance Report'', but it lacks a reference point, using percentages for the ratings, which, to me, feel meaningless, a type of number that doesn't feel actionable at all.
+
+\articleImage{zhangqi_cheating/images/ai_sensei_performance_report.png}{8.69cm}{0.126cm}{AI Sensei's ``Performance Report'' for the historic first game between Shin Jinseo \mbox{{\hangul 신진서}}~9p and KataGo, on a 2-stone handicap\srcnote{https://ai-sensei.com/game/wCbiGfZSh7TjX5eXM8TDgvMzi5u2/HMYKPoPsZ4Y4Fbu1BC62}. The ``Student level'' slider does change the evaluation from ``Good move'' downwards, but not the ``AI Move''.}
+
+\articleImage{zhangqi_cheating/images/zhangqi_performance_report.png}{8.69cm}{0.126cm}{The same historic match on Zhangqi's report this time\srcnote{https://zhangqi.com.cn/aiAnalysis?sgf=f5e85f00a370484489bc93e2db2d3769&userFile=2427887&auto=1792698302347}, with an auto-translation from Chinese. Shin Jinseo 9p is estimated as 11.2d Fox, while KataGo receives a 12d, AI/Demigod rating. Shin Jinseo 9p is often officially rated as a Fox 10d, perhaps he gets Fox 11d due to the inflation mentioned down below.}
+
+\embedCitation{Video}{Jacob Geller - The Shape of Infinity}{https://www.youtube.com/watch?v=YxrgSJbYISY}
+
+And that's not even mentioning that the more fighting a game has, the more likely humans will make egregious mistakes, which would sink the percentages down by a lot. So players who fight a lot tend to take lower percentages, without that meaning much since those percentages didn't take into account the difficulty behind each move.
+
+Zhangqi offers a solution to that problem not only with the Fox ratings but with the ``fit'' and ``difficulty'' columns, plus the variance on the first column, denoted by the orange number after ``±''.
+
+It's unfortunate this relatively new Chinese platform seems to estimate ranks by game sections, it isn't capable to give each move an individual rank just yet. It would be amazing to see a rank graph per move, much like what we get for points and percentages. And there are some constraints a game needs to meet in order to get rank estimates. For example, each game needs at least 100 moves to receive a rank; and the endgame demands 100 moves past move 100 for a rating.
+
+On another note, it's worth mentioning that Zhangqi's rank estimates are perhaps unintentionally inflated. It seems they trained their AI to estimate each player's strength from a large database of blitz games. So, if you're playing with 30s or 60s byo-yomi on Fox, your moves will be of a higher quality than the AI's reference points.
+
+Anyhow, finally getting back to the main topic, Zhangqi has used its ranking tool to then estimate how many players are cheating with AI. According to their research\srcnote{https://www.bilibili.com/en/video/BV1iHo6BSESd/}, it seems like these are the percentages for AI cheaters:
+
+\begin{itemize}
+\item 36\% of Fox 8d's
+\item 22\% of Fox 7d's
+\end{itemize}
+
+So maybe around 1 in 3 Fox 8d's are cheaters, while 1 in 5 for Fox 7d's.
+
+\embedCitation{Video}{Zhangqi's AI rank estimation and cheating detection}{https://neofanaro.io//player.bilibili.com/player.html?isOutside=true&aid=116474530367145&bvid=BV1iHo6BSESd&cid=37868012822&p=1}
+
+And who knows about Fox 9d... During my stay in Korea, most Fox 9d's didn't even accept games from other Fox 9d's unless they had a badge proving they were at some point certified to a similar rank in real life.
+
+What I usually do and recommend --- and that's something I was doing even before the AI era --- is to check the current window's win/loss record on my opponent's card. If there are way too many wins, either that player is really that strong, or maybe we've found ourselves a cheater --- do you wanna take a chance?
+
+\articleImage{zhangqi_cheating/images/shin_jinseo_fox.jpeg}{5.53cm}{0.126cm}{Shin Jinseo 9p's Fox card.}
+
+\articleImage{zhangqi_cheating/images/shin_jinseo_badge.jpeg}{3.95cm}{0.126cm}{Shin Jinseo 9p's badge.}
+
+\section*{Going More In Depth On The Statistics}
+
+\begin{quote}
+The following information is all thanks to Alexandre Amaro 8d Fox, who kindly translated the Chinese content in the videos, and much more.
+\end{quote}
+
+Let's take a look at how exactly Zhangqi managed to get to those conclusions and statistics.
+
+For both the 7d and 8d trials, they used 50 accounts on 20 games each, totalling 1,000 games. That generated 2,000 data points because each game features 2 players. It isn't that much data, but it's already something.
+
+On the 8d trial, they found that 18\% of players performed beyond top pro level (world champion actually), and 18\% played just like AIs. To compete beyond top pro level might mean the cheater is simply just not following \emph{all} the AI recommendations --- these could be called ``cyborg'' cheaters ---, which would lead the average evaluation down a bit, and make cheating much harder to detect.
+
+\articleImage{zhangqi_cheating/images/zhangqi_8d_pie_chart.png}{5.53cm}{0.126cm}{18\% of 8d's are beyond top pro (world champion); and 18\% are AIs, according to Zhangqi.}
+
+The strength distribution follows a bell curve around 8d but with a sharp spike at 12d, which is where current AIs live. Also, a considerable number of opponents accumulate past 10d. It's a pity we don't have this sort of graph for the pre-AI era.
+
+\articleImage{zhangqi_cheating/images/zhangqi_8d_bell_curve.png}{5.53cm}{0.126cm}{A sharp spike on the 8d distribution graph, at 12d.}
+
+Their way of calculating the percentage of cheaters doesn't come from the distribution graph, they seem to have done it by labeling a percentage of the accounts as cheaters from a minimum number of cheated games.
+
+If you take into account that ranking up on Fox is quite demanding on that range --- you need to win 15 games in a 20-game sliding window ---, having 3-4 games out of those 20 be virtually unwinnable makes leveling up borderline impossible. That's why you should check your opponent's current window before continuing the game past the first 10 moves --- Fox annuls games with 10 or fewer moves.
+
+\begin{quote}
+By the way, Fox's way of ranking up and down is very harsh compared to typical Elo rating. In regular Elo, a one-rank difference (100 points) should mean a 65\% win rate for the stronger player, around 2 out of 3 games, not 15/20 or 75\%. A 3:4 rate would mean a 2-stone difference in Elo (200 points). In the end, Fox ranks might have a 2-stone difference within each rank, compared to Elo systems.
+\end{quote}
+
+Here's the full video for the 8d analysis:
+
+\embedCitation{Video}{Zhangqi's AI rank estimation and cheating detection for 8d's}{https://neofanaro.io//player.bilibili.com/player.html?isOutside=true&aid=116366451412146&bvid=BV1DzDzBdErB&cid=37324589335&p=1}
+
+Applying the same methods for 7d's, they found that 22\% of those are likely cheaters. And the bell curve does again register a considerable number of players beyond 9-10d.
+
+\articleImage{zhangqi_cheating/images/zhangqi_7d_bell_curve.png}{5.53cm}{0.126cm}{Another sharp spike at 12d.}
+
+The reason we also might have perceived strengths from 4d to 6d is likely because the account's owner has lent it to a weaker player. Some strong players follow the same pattern seen in MMORPGs: rank up an account in order to sell it to a weaker player. The buyer would then be able to experience and train with very strong players, a privilege one would typically need to pay for.
+
+\begin{quote}
+Ashe Vazquez 7d EGF wrote an interesting article on the Less Wrong website\srcnote{https://www.lesswrong.com/posts/nR3DkyivzF4ve97oM/how-go-players-disempower-themselves-to-ai} mostly about players cheating in European online tournaments.
+\end{quote}
+
+The video for the 7d's is the one I shared in the previous section:
+
+\embedCitation{Video}{Zhangqi's AI rank estimation and cheating detection for 7d's}{https://neofanaro.io//player.bilibili.com/player.html?isOutside=true&aid=116474530367145&bvid=BV1iHo6BSESd&cid=37868012822&p=1}
+
+It's quite disappointing that Fox doesn't put too much effort into preventing or remedying AI cheating. Chess seems to be way further forward in AI detection, although they did have more than two decades ahead of Go. And Fox is a freemium platform, they could at least offer their paid members AI detection plus nullification of cheaters' games as a service --- ideally, of course, that should be done across all games ---, since that can be done in an automated way, and quite cheaply so at this point.
+
+In chess, since so much of the game could be memorized, players could argue they are able to play a borderline perfect game. But, in Go, playing more than 200 moves at AI quality --- compared to 50-80 moves for chess --- in the 7-8d range is astronomically unlikely, so using cheating detection tools might be even safer and simpler.
+
+\articleImage{zhangqi_cheating/images/zhangqi_top_pro.png}{5.53cm}{0.126cm}{Top pros are identified as ``demigods'' or AI on Zhangqi 41.2\% of the time\srcnote{https://www.bilibili.com/en/video/BV1mvAuzcEwV/}; compared to 4.3\% for regular pros; and 3.5\% for Chinese 6d's.}
+
+\section*{Appendix}
+
+After posting this article, especially on Reddit\srcnote{https://www.reddit.com/r/baduk/comments/1xe9goh/zhangqis_36_of_fox_8d_are_ai_cheaters_22_for_7d/}, and discussing it a bit more with Alexandre Amaro 8d Fox, I've received some feedback and extra info which I'll be sharing in this appendix section:
+
+\begin{itemize}
+\item From my own and many others' experiences, cheating from Fox 6d downwards is incredibly rare.
+\item The term ``cyborg'', used in TelegraphGo's comment on Reddit\srcnote{https://www.reddit.com/r/baduk/comments/1xe9goh/comment/19rl4q89hi35u/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button}, for players who don't use AI for \emph{all} the moves is quite useful, and has been incorporated into this article. Those players are the most difficult to reliably label as cheaters.
+\item Even though Fox 7-8d players typically don't play at AI level, many of them can play up to perhaps 70 moves close to perfect. As TelegraphGo mentions, if you've been primed or triggered before playing against such an opponent, you might assume they are cheating and get tilted, but maybe they are just playing outstandingly well.
+\item It's possible that longer time settings might make it more unlikely to encounter cheaters. Since AI offers high quality moves at low playouts, cheaters might be more inclined into playing quickly, which means they might not feel like waiting for their opponents on longer time settings such as Fox's 20min + 3x60s.
+\item Zhangqi calculated the 36\% (Fox 8d) and 22\% (Fox 7d) statistics from the title by claiming that: anything from 8d onwards for Fox 7d is cheating; and anything from 9d for Fox 8d. That might be a bit exaggerated, and is at any rate at least a bit subjective. If we shift the bar up by one rank on each, we get 19.5\% (1 in 5) for Fox 8d, and 15.2\% (1 in \textasciitilde{}7) for Fox 7d.
+\end{itemize}
+
+\articleImage{zhangqi_cheating/images/fox_7d_reworked_stats.jpeg}{8.69cm}{0.126cm}{If we shift the Fox 7d's bar by one rank, to 9d, the cheater's percentage goes down to 15.2\% (1 in \textasciitilde{}7).}
+
+\articleImage{zhangqi_cheating/images/fox_8d_reworked_stats.jpeg}{8.69cm}{0.126cm}{If we shift the Fox 8d's bar by one rank, to 10d, the cheater's percentage goes down to 19.5\% (1 in 5).}
+
+\articleReferences

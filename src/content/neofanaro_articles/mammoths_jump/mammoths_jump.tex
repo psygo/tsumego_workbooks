@@ -1,0 +1,142 @@
+% Transcribed from https://neofanaro.io/articles/mammoths-jump
+\articleChapter{The Mammoth's Jump --- Next Gen Shapes \#1}{The Mammoth's Jump  Next Gen Shapes 1}{mammoths-jump}{2026-09-27}
+
+\section*{The Next Gen Shapes Series}
+
+There's nothing new under the sun. But, at the same time, the post-AI era seems to emphasize different enough shapes for us to maybe feel like they're new.
+
+In this series, we'll explore some of them. Most have been spotted and catalogued by much stronger players than me, but this first one I haven't spotted anyone mentioning yet.
+
+The following explanations haven't been checked by any professional players, they've mostly come from my experiences and interpretation, as a Fox 6-7d player, at most I have briefly commented about them to friends and colleagues of similar rank.
+
+So bear with me through the future improvements this article will inevitably need and receive. And, if you feel like you have something to add, please do so in the comments below or through direct messages with me.
+
+\section*{The Mammoth's Jump}
+
+The ``Mammoth's Jump'' is exemplified in Dia. \diaref{mammoths-jump:game-example}, in a game between Kim Eunji \mbox{{\hangul 김은지}} 9p (Black) and Lee Jihyeon \mbox{{\hangul 이지현}} 9p (White)\srcnote{https://ai-sensei.com/game/wCbiGfZSh7TjX5eXM8TDgvMzi5u2/46aa4a9d-8754-40e0-8320-39e85bcc6696}, played on September 20th, 2026:
+
+\goDiagramPlayers[path = \sgfPath/mammoths_jump/1.sgf, board size = 19, board dimension = 10.080]{mammoths-jump:game-example}{Kim Eunji {\hangul 김은지} 9p}{Lee Jihyeon {\hangul 이지현} 9p}{A cap from a game between Kim Eunji 9p (Black) and Lee Jihyeon 9p (White), forming the ``Mammoth's Jump'' with A.}
+
+\embedCitation{Video}{Kim Eunji 9p vs Lee Jihyeon 9p - Mammoth's Jump}{https://www.youtube.com/watch?v=1OtxBf-EQJ8}
+
+The shape between 1 and A is similar to the ``Elephant's Jump''\srcnote{https://senseis.xmp.net/?Elephant}, hence the overly creative name for the ``new'' shape. Would people prefer ``Big Elephant's Jump'' instead? An \emph{ohazama tobi} perhaps?
+
+\goDiagram[path = \sgfPath/mammoths_jump/2.sgf, board size = 19, horizontal clip start = 7, horizontal clip end = 13, vertical clip start = 7, vertical clip end = 13, board dimension = 10.080]{mammoths-jump:elephants-jump}{The ``Elephant's Jump'', diagonal jump or \emph{hazama tobi}~ in Japanese, the shape from A to B. This shape's name comes from the elephant piece in the game of\emph{xiangqi} --- \emph{xiàng}~ means elephant in Chinese, so \emph{xiangqi} is quite literally ``Elephant Board/Strategy Game'' ---, in which the elephant piece jumps over one space diagonally.}
+
+The middle point between A and B in Dia. \diaref{mammoths-jump:elephants-jump}~is known as the ``Elephant's Eye'', and is usually a major weakness, since it splits A from B. However, with proper setup and good direction, White 1 could backfire into a less meaningful, slow, or even dangerous poke. After all, it's a move in between two outside opposing stones, which doesn't generate any shape or points by itself.
+
+In almost all cases, Black would like to avoid trying to block the splitting stone too tightly, as it doesn't work, and essentially only creates a broken keima between 1 and A:
+
+\goDiagram[path = \sgfPath/mammoths_jump/3.sgf, board size = 19, horizontal clip start = 7, horizontal clip end = 13, vertical clip start = 7, vertical clip end = 13, board dimension = 10.080]{mammoths-jump:broken-keima}{Black chases White from behind, while also damaging the A stone.}
+
+In general, it's better technique to jump ahead with a keima, as in Dia. \diaref{mammoths-jump:jump-ahead}, staying ahead of the opponent, allowing us to then spend our turn to defend the A stone with B, or perhaps try fights or compromises with C.
+
+\goDiagram[path = \sgfPath/mammoths_jump/4.sgf, board size = 19, horizontal clip start = 7, horizontal clip end = 13, vertical clip start = 7, vertical clip end = 13, board dimension = 10.080]{mammoths-jump:jump-ahead}{Black now jumps ahead, and is then able to defend the A stone in the next move.}
+
+The Mammoth's Jump, as I see it and as far as I was able to investigate, is just a variation on the logic behind the Elephant's Jump.
+
+With A a little bit further away, as in Dia. \diaref{mammoths-jump:jump-further}, when playing moves such as 2, there's less direct damage to A when White breaks through.
+
+\goDiagram[path = \sgfPath/mammoths_jump/5.sgf, board size = 19, horizontal clip start = 7, horizontal clip end = 13, vertical clip start = 6, vertical clip end = 13, board dimension = 10.080]{mammoths-jump:jump-further}{As White breaks through, Black's A stone takes less direct damage.}
+
+Again, it's worth emphasizing that neither the Elephant's Jump nor the Mammoth's Jump make much sense without the appropriate context.
+
+In the game example we've briefly inspected above, Black has quite a few reinforcements backing one side of the Mammoth's Jump, and that's not even mentioning that the bottom-right context of a lone White stone might be even more relevant:
+
+\goDiagram[path = \sgfPath/mammoths_jump/6.sgf, board size = 19, board dimension = 10.080]{mammoths-jump:switch-bottom-right}{Black switches to the bottom-right corner, which is much more efficient than insisting on the center fight.}
+
+AI suggests that Black should be willing to sacrifice the A stone in the center, the stone which originated the Mammoth's Jump in the first place, in order to take strength and potential profits against White's B stone and the right side.
+
+Lee Jihyeon 9p (White)'s thought process is not available to me, nonetheless I suppose he didn't poke through because, not only does it damage B, it's a slow move in the center --- a kosumi is typically very slow in general, not only in this context. In the game, he opted for the pretty shape of C.
+
+Unexpectedly, though, 32 in Dia. \diaref{mammoths-jump:switch-bottom-right}~is AI's recommendation for White still, with C losing almost a point, or around 11\% in win rate.
+
+Circling back to the appropriate context theme, the ``feels-good'' A cap in Dia. \diaref{mammoths-jump:switch-bottom-right}, in the middle, in the beginning of the game is typically too vague for AI. White's group on the left is not weak enough to justify a center move at this point in the game. The loss is small, of course, and Kim Eunji 9p (Black) probably chose it anyway because it fits her fierce style of play. To the AI acolytes out there, as Alexandre Amaro Fox 7-8d would say, A feels like a gamble.
+
+AI would rather kick White's stone in the bottom-right, while showing a beautiful display of flexibility in response, diving into the 3-3 right way:
+
+\goDiagram[path = \sgfPath/mammoths_jump/7.sgf, board size = 19, board dimension = 10.080]{mammoths-jump:ai-recommended}{According to AI, Black should have switched directly to the bottom-right, and White should flexibly not insist on saving the A stone.}
+
+\section*{Moyo Development with The Mammoth's Jump}
+
+The Mammoth's Jump is admittedly very niche. No wonder, this article is likely the longest essay on it to this day if not for a very long time --- or forever, though that's also a very long time. But the point in studying it is to generalize the underlying, related techniques to other areas of the game.
+
+And one such area is connected to moyos. Sometimes, the Elephant's Jump can be an amazing tool for defending moyos:
+
+\goDiagram[path = \sgfPath/mammoths_jump/8.sgf, board size = 19, board dimension = 10.080]{mammoths-jump:moyo-defend}{Black 1 goes one line beyond the influence-collision area.}
+
+Both Black and White are trying to expand their moyos, with the influence-collision area being around A. With 1 on Dia. \diaref{mammoths-jump:moyo-defend}, Black aims at skipping one step further than A, while also reserving the possibility of turning that move into more of an invasion or reduction, rather than a moyo expansion.
+
+If White tries to get in, Black will switch to defending the right side, dealing with the lone Black group in the center separately, and, at the same time, forcing White into creating an empty triangle with the 2-4-6 shape:
+
+\goDiagram[path = \sgfPath/mammoths_jump/9.sgf, board size = 19, board dimension = 10.080]{mammoths-jump:moyo-switch}{Black deals with its center group separately.}
+
+The Mammoth's Jump could serve similarly flexible purposes. For example, in the first NEC Japan-China Super Go team match, in 1984, Yoda Norimoto \mbox{依田紀基}~ 5p (Black) unfortunately couldn't find the key move in defending his moyo while also reducing his opponent's, Jiang Zhujiu \mbox{江鑄久}~7p (White):
+
+\goDiagramPlayers[path = \sgfPath/mammoths_jump/10.sgf, board size = 19, board dimension = 10.080]{mammoths-jump:nec-match}{Yoda Norimoto 依田紀基 5p}{Jiang Zhujiu 江鑄久 7p}{Black 1, the key move to defend its moyo while also reducing White's center.}
+
+Curiously, Black 1 happens to be a Mammoth's Jump from A, and an Elephant's Jump from B.
+
+If you would like to know how Black should deal with White's pokes, check out Go Games Series's \emph{China Japan Super Go Match} series\srcnote{https://youtu.be/FqiSshkeXKM?t=2218} --- Go Games Series is, in my opinion, the best Go YouTube channel at this point ---, which is where that example comes from:
+
+\embedCitation{Video}{Go Games Series - TIGER'S TEETH! [China Japan Super Go Match] Season 1 Episode 3}{https://www.youtube.com/watch?v=FqiSshkeXKM}
+
+\section*{The Tiger Shimari}
+
+The Mammoth's Jump, when placed in the corner, with the \mbox{5-3} first probably, has even received its own moniker, the Tiger Shimari\srcnote{https://senseis.xmp.net/?3563Enclosure}:
+
+\goDiagram[path = \sgfPath/mammoths_jump/11.sgf, board size = 19, horizontal clip start = 10, horizontal clip end = 19, vertical clip start = 1, vertical clip end = 10, board dimension = 10.080]{mammoths-jump:tiger-shimari}{The Tiger Shimari.}
+
+Kataoka Satoshi \mbox{片岡聡}~9p gave it the following amusing commentary, during a game between O Meien \mbox{王銘琬}~9p (Black) and Takagi Shoichi \mbox{高木祥}~9p (White), in 2001 --- that enclosure was even classed as a Meienism\srcnote{https://senseis.xmp.net/?Meienism}:
+
+\begin{quote}
+\itshape It is just like dislocating one's jaw.
+\end{quote}
+
+But he also added:
+
+\begin{quote}
+\itshape If Black is able to play A next (Dia. \diaref{mammoths-jump:tiger-shimari}), it would be quite the nice shape for Black. However, there are no such good moves available for White.
+\end{quote}
+
+The Tiger Shimari seems to even have been played by the legendary Huang Longshi \mbox{黄龍士} (1651 - 1700) and Takemiya Masaki \mbox{武宮正樹} 9p, according to John Fairbairn. And, on Amazon Japan, it also has its own book: 囲碁 定石研究　タイガーシマリ (棋力向上シリーズ)\srcnote{https://amzn.asia/d/04LDkwOj} .
+
+\articleImage{mammoths_jump/images/tiger_shimari_book.jpg}{4.74cm}{0.126cm}{A whole book on the Tiger Shimari. It's longer than this article!}
+
+Even though that curious pattern is mostly used out of boredom, or to exploit a competitive edge over the opponent, it does have its place as a possible best move. For example, in Dia. \diaref{mammoths-jump:tiger-best-moves}, AI gives A, B and C as White's best options, in that order:
+
+\goDiagram[path = \sgfPath/mammoths_jump/12.sgf, board size = 19, board dimension = 10.080]{mammoths-jump:tiger-best-moves}{A situation in which the Tiger Shimari is one of the best moves.}
+
+The main idea behind the Tiger Shimari is to invite White into either A or B in Dia. \diaref{mammoths-jump:tiger-attack}, in order to attack the splitting group from both sides, building territory from the attack.
+
+\goDiagram[path = \sgfPath/mammoths_jump/13.sgf, board size = 19, horizontal clip start = 10, horizontal clip end = 19, vertical clip start = 1, vertical clip end = 10, board dimension = 10.080]{mammoths-jump:tiger-attack}{Black invites both A and B, in order to attack it from both sides.}
+
+As usual in the post-AI era, refuting non-standard strategies is as simple as playing standard, reasonable moves, there's no need for anything fancy. The A shoulder hit in Dia. \diaref{mammoths-jump:tiger-attack} is a simple first idea, all White needs to avoid is falling for the shortage of liberties trap after 8:
+
+\goDiagram[path = \sgfPath/mammoths_jump/14.sgf, board size = 19, horizontal clip start = 8, horizontal clip end = 19, vertical clip start = 1, vertical clip end = 10, board dimension = 10.080]{mammoths-jump:tiger-shoulder-hit-1}{The first way to deal with the Tiger Shimari, according to AI.}
+
+Unexpectedly, a floating group while Black secures the corner is enough for AI.
+
+Starting from the other shoulder hit, this is what AI suggests:
+
+\goDiagram[path = \sgfPath/mammoths_jump/15.sgf, board size = 19, horizontal clip start = 8, horizontal clip end = 19, vertical clip start = 1, vertical clip end = 10, board dimension = 10.080]{mammoths-jump:tiger-shoulder-hit-2}{The second shoulder hit way of dealing with the Tiger Shimari, according to AI.}
+
+Locally, White could continue with A. And, if Black chooses B instead of 8 on Dia. \diaref{mammoths-jump:tiger-shoulder-hit-2}, this is the final result:
+
+\goDiagram[path = \sgfPath/mammoths_jump/16.sgf, board size = 19, horizontal clip start = 8, horizontal clip end = 19, vertical clip start = 1, vertical clip end = 10, board dimension = 10.080]{mammoths-jump:tiger-result}{A fierce battle ending in a peaceful exchange.}
+
+Dia. \diaref{mammoths-jump:tiger-result}~might look surprising at a first glance, since Black gets nice influence on the right, with a healthy corner as well; while White only gets a stable group on the left.
+
+However, we have to keep in mind that the typical post-AI invasion pattern from A has its power severely diminished by the ataris of B and C. And Black already had two stones on that corner anyway. Plus the fact that White is actually ahead of Black's development on the right side, with stones 9 and 13, likely relegating Black's influence on that side to the 3rd line.
+
+Lastly, one of the sequences with the most human-understandable techniques is on Dia. \diaref{mammoths-jump:tiger-cool}:
+
+\goDiagram[path = \sgfPath/mammoths_jump/17.sgf, board size = 19, horizontal clip start = 8, horizontal clip end = 19, vertical clip start = 1, vertical clip end = 10, board dimension = 10.080]{mammoths-jump:tiger-cool}{White uses a forcing moves against Black's corner in order to obtain a cleaner outside shape.}
+
+With 4, Black aims at forcing White into an empty triangle on 6. 15 is a skillful technique typically used in the endgame, but, in this case, it guarantees a connection underneath with the atari at A, in case Black 12 ever tries to escape.
+
+Wrapping this article up, according to AI, playing the Tiger Shimari and its sequences falls within a 1- to 2-point loss, which is largely irrelevant when compared to any battle in the middle-game. No human can claim to have lost a game to any other non-AI entity by taking only a max 2-point loss at the beginning.
+
+\articleImage{mammoths_jump/images/mammoth-illustration.jpg}{6.72cm}{0.126cm}{By the way, just so you know, humans have eaten fossilized mammoth meat \srcnote{https://www.iflscience.com/agreeable-to-the-taste-like-a-sirloin-steak-the-people-who-ate-mammoth-meat-in-the-20th-century-81010}, as well as mummy meat\srcnote{https://www.nationalgeographic.com/history/article/mummy-eating-medical-cannibalism-gory-history}, in the recent past. And we are starting to do it again, this time from lab-grown meat, at scale\srcnote{https://www.theguardian.com/environment/2023/mar/28/meatball-mammoth-created-cultivated-meat-firm}.}
+
+\articleReferences

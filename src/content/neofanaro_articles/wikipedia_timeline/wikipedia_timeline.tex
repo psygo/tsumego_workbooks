@@ -1,0 +1,30 @@
+% Transcribed from https://neofanaro.io/articles/wikipedia-timeline
+\articleChapter{A Wikipedia Timeline Component}{A Wikipedia Timeline Component}{wikipedia-timeline}{2026-11-23}
+
+\articleImage{wikipedia_timeline/images/timeline_images_of_earth.png}{9.48cm}{0.126cm}{The converted article for the Timeline of images of Earth from space\srcnote{https://en.wikipedia.org/wiki/Timeline_of_first_images_of_Earth_from_space}. I've also added a dropdown switcher for preserving the previous table or list views (and you could also add any other views). Unfortunately some of the features are not present in the app version of Wikipedia yet.}
+
+Recently, I got into the mindset of creating a Go (board game) Hall of Fame\srcnote{https://go-hall-of-fame.vercel.app/}. And, while developing the proof of concept, I was surprised at how nice and useful the timeline feature ended up being, so much so that I started asking myself why other websites, such as Wikipedia itself, didn't have one.
+
+\begin{quote}
+Checkout the Go Hall of Fame\srcnote{https://neofanaro.io/articles/go-hall-of-fame} article.
+\end{quote}
+
+\articleImage{wikipedia_timeline/images/timeline_1.png}{9.48cm}{0.126cm}{A timeline\srcnote{https://go-hall-of-fame.vercel.app/timeline} example (1). Players and games are not only links, but entities in the database as well.}
+
+\articleImage{wikipedia_timeline/images/timeline_2.png}{9.48cm}{0.126cm}{A timeline\srcnote{https://go-hall-of-fame.vercel.app/timeline} example (2).}
+
+\articleImage{wikipedia_timeline/images/timeline_of_go_1.png}{9.48cm}{0.126cm}{A Timeline of Go\srcnote{https://en.wikipedia.org/wiki/Timeline_of_Go}, based on Wikipedia's History of Go\srcnote{https://en.wikipedia.org/wiki/History_of_Go}, Sensei's Library Go History\srcnote{https://senseis.xmp.net/?GoHistory} and my Go Hall of Fame's Timeline\srcnote{https://go-hall-of-fame.vercel.app/timeline}.}
+
+Wikipedia is not only open to the public for content editing, but also open source and open to software contributions as well. So creating new components for it is possible, even if you're not an official maintainer.
+
+\articleImage{wikipedia_timeline/images/timeline_historic_inventions.png}{9.48cm}{0.126cm}{The converted article for the Timeline of historic inventions\srcnote{https://en.wikipedia.org/wiki/User:Fanaro009/Timeline_of_historic_inventions}.}
+
+My first try at a timeline component was through Wikipedia Templates\srcnote{https://en.wikipedia.org/wiki/Wikipedia:Template_namespace}, but they turn out to be highly inefficient when the component features multiple levels of nesting, which ends up blowing up the article's total size pretty quickly. Thus, in the end, I implemented things using Wikipedia Lua Modules\srcnote{https://en.wikipedia.org/wiki/Wikipedia:Lua}, a newer interface for extending Wikipedia's core software. From Lua Modules, the next step would be developing a MediaWiki Extension\srcnote{https://www.mediawiki.org/wiki/Category:Extensions}, but that step depends on the Wikipedia maintainers wanting your feature, and the process could take months.
+
+Hopefully, I won't need such a lengthy process for releasing this to the public. Actually, my component is already public, however Wikipedia recommends against public articles depending on user code, so it's likely they will ask me to take it down.
+
+But I've also added a view switcher dropdown button\srcnote{https://en.wikipedia.org/wiki/Wikipedia_talk:Gadget\#ViewSwitcher_for_Timelines} to preserve the original timeline visualizations people had developed prior to my component, so nothing will be lost from any articles --- my component is even able to automatically generate list and table views from the timeline view itself!
+
+I really wish my feature becomes a mainstay, as it feels like a contribution to humanity and a lifetime achievement! :
+
+\articleReferences

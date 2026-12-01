@@ -1,0 +1,36 @@
+% Transcribed from https://neofanaro.io/articles/ing-cup-suicide
+\articleChapter{An Unexpected Effect of The Suicide Rule}{An Unexpected Effect of The Suicide Rule}{ing-cup-suicide}{2026-07-15}
+
+About a year and a half ago, I published my first article on my now inactive Go Magic ``psygo's Corner\srcnote{https://www.instagram.com/p/DGqF7gZKrCh}'' column. In it, I argued that the suicide rule was unnecessary, and that the game would be strictly richer if we dropped it.
+
+\articleImage{ing_cup_suicide/images/psygo_corner_1.jpeg}{4.74cm}{0.126cm}{psygo's Corner's first article.}
+
+My opinion remains the same. Let's now take a look at how it was actually even reinforced.
+
+\section*{The Ing Cup allows for suicide}
+
+A few months after that article went public, Park Jeongsu \mbox{{\hangul 박정수}} 4p, one of BIBA\srcnote{https://www.bibabaduk.online/}'s --- Blackie's International Baduk Academy, a Go school for foreigners in Korea; have a watch of this video\srcnote{https://neofanaro.io/articles/one-year-in-asia} for more info --- substitute teachers, wanted to show us how the Ing Cup's unique set of rules\srcnote{https://senseis.xmp.net/?IngRules} changes the game. That day, he mainly discussed this situation:
+
+\goDiagram[path = \sgfPath/ing_cup_suicide/1.sgf, board size = 19, horizontal clip start = 13, horizontal clip end = 19, vertical clip start = 12, vertical clip end = 19, board dimension = 10.080]{ing-cup-suicide:1}{Who wins the capturing race inside? Is it a seki?}
+
+That capturing race is an example of the ``big eye kills small eye'' principle:
+
+\goDiagram[path = \sgfPath/ing_cup_suicide/2.sgf, board size = 19, horizontal clip start = 13, horizontal clip end = 19, vertical clip start = 12, vertical clip end = 19, board dimension = 10.080]{ing-cup-suicide:2}{Black 2 and 4 are played elsewhere.}
+
+\goDiagram[path = \sgfPath/ing_cup_suicide/3.sgf, board size = 19, horizontal clip start = 13, horizontal clip end = 19, vertical clip start = 12, vertical clip end = 19, board dimension = 10.080]{ing-cup-suicide:3}{Since Black cannot play at A, the triangle points are a privilege of the group with the bigger eye.}
+
+However, something very unexpected happens when we take away the Suicide Rule, which is one of the Ing Cup's quirks --- the Ing Cup\srcnote{https://senseis.xmp.net/?IngCup} is considered to be the Olympics of Go, by the way, its most important tournament, happening only every four years. What then is the outcome if Black is able to play at A in diagram 3?
+
+\goDiagram[path = \sgfPath/ing_cup_suicide/4.sgf, board size = 19, horizontal clip start = 13, horizontal clip end = 19, vertical clip start = 12, vertical clip end = 19, board dimension = 10.080]{ing-cup-suicide:4}{Black can now race with White more freely.}
+
+After the inner liberties are freed, Black is able to turn the intersections between both groups into normal liberties, preventing them from being privileges. So the final result is a seki now. Note that we have to be careful about how many inner liberties White has and how many common liberties both groups have, as this turns into a more normal capturing race, without any special advantages for White.
+
+In the end, we have that the absence of a suicide rule grants the ``big eye vs small eye'' liberty race type more possibilities. Instead of it being a straight win for the bigger eye'd group, now we have to examine if a suicide could erase the privileges.
+
+\section*{Appendix}
+
+Go Magic\srcnote{https://gomagic.org/} later published a wonderful video on the rules topic, with more examples:
+
+\embedCitation{Video}{When Dead Stones Won't Die: The Moonshine Life Mystery}{https://www.youtube.com/watch?v=x2Euxl3DEtU}
+
+\articleReferences

@@ -1,0 +1,142 @@
+% Transcribed from https://neofanaro.io/articles/sugeundaesajeon-cover
+\articleChapter{The 4 Problems On My Tesuji Enclopedia Cover}{The 4 Problems On My Tesuji Enclopedia Cover}{sugeundaesajeon-cover}{2026-11-14}
+
+\section*{Context}
+
+In a previous article, I shared my edition of the Tesuji Encyclopedia\srcnote{https://neofanaro.io/articles/sugeundaesajeon}, for which I also created a different cover than the original, featuring 4 remarkable problems in that problem collection. Let's take a look at what makes those problems special.
+
+\begin{quote}
+The Tesuji Encyclopedia is Book \#3\srcnote{https://www.101weiqi.com/book/3/} on 101weiqi.
+\end{quote}
+
+\articleImage{sugeundaesajeon_cover/images/sugeundaesajeon_my_cover.png}{5.53cm}{0.126cm}{The cover for my edition of the Tesuji Encyclopedia. Imagine the problems isolated into quadrants.}
+
+\articleImage{sugeundaesajeon_cover/images/sugeundaesajeon_downscaled.png}{5.53cm}{0.126cm}{The cover for the Chinese edition of the Nihon Kiin's \emph{Tesuji Encyclopedia}\srcnote{https://drive.google.com/file/d/1GE-ejbqXoILEsUC9vSdguuty-tZy72RH/view?usp=drive_link}. In another Tesuji Encyclopedia article, I also went through its global problems\srcnote{https://neofanaro.io/articles/sugeundaesajeon-global}.}
+
+\section*{Problems}
+
+Imagine the problems on my cover as isolated in their respective quadrants. And note that, in this edition of the encyclopedia, you need to figure out whose turn it is.
+
+\subsection*{Top-Left}
+
+In a regular game, I doubt most people would have spotted there's something we can do here. But this position wouldn't be featured in an encyclopedia if it didn't have anything special to it.
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/1.sgf, board size = 19, horizontal clip start = 1, horizontal clip end = 12, vertical clip start = 8, vertical clip end = 19, board dimension = 10.080]{sugeundaesajeon-cover:top_left}{The top-left problem on my cover. That's problem Q-501,513\srcnote{https://www.101weiqi.com/q/501513/} on 101weiqi.}
+
+As usual, we must assume the ladder works for Black, so escaping with the A stone in Dia. \diaref{sugeundaesajeon-cover:top_left_1}~isn't really a possibility.
+
+Playing the typical atari is too simple for a tesuji problem. We're talking about brilliant moves here after all. This sort of rationale helps a ton when trying to solve tsumegos, by the way.
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/2.sgf, board size = 19, horizontal clip start = 1, horizontal clip end = 12, vertical clip start = 8, vertical clip end = 19, board dimension = 10.080]{sugeundaesajeon-cover:top_left_1}{Black's stone at 2 helps a lot with whatever White tries at the top.}
+
+There's a chance Black would have captured at B instead of 2 in Dia. \diaref{sugeundaesajeon-cover:top_left_1}, especially since it eliminates the need for a working ladder. However, Black would then probably have to suffer the atari at White 2 instead. That's a huge hint:
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/3.sgf, board size = 19, horizontal clip start = 1, horizontal clip end = 12, vertical clip start = 8, vertical clip end = 19, board dimension = 10.080]{sugeundaesajeon-cover:top_left_2}{With the cross-atari here, Black's shape collapses.}
+
+Black ends up in a lot of trouble. Connecting the ko is terrible shape, and White gets an extra stone at the top. And fighting back here ends in an unthinkable flower ko.
+
+\subsection*{Top-Right}
+
+Next is a problem which tests out your side life-and-death and ``my opponent's best move is my best move'' thinking --- the latter being what Inseong Hwang 8d EGF calls ``1-2-3 reading''\srcnote{https://eyd.yunguseng.com/videos/index.php?id=686}.
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/4.sgf, board size = 19, horizontal clip start = 7, horizontal clip end = 19, vertical clip start = 12, vertical clip end = 19, board dimension = 10.080]{sugeundaesajeon-cover:top_right}{The top-right problem on my cover. That's problem Q-47,377\srcnote{https://www.101weiqi.com/q/47377/} on 101weiqi.}
+
+Just sliding isn't enough to live. White will reduce Black's shape down to the famous 2-2-2, which is very often dead on the side, especially when the triangle-marked stones have no external liberties:
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/5.sgf, board size = 19, horizontal clip start = 7, horizontal clip end = 19, vertical clip start = 12, vertical clip end = 19, board dimension = 10.080]{sugeundaesajeon-cover:top_right_1}{Sliding isn't enough.}
+
+Black's peep, 1 on Dia. \diaref{sugeundaesajeon-cover:top_right_2}, is much better. The naïve solution would go like this:
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/6.sgf, board size = 19, horizontal clip start = 7, horizontal clip end = 19, vertical clip start = 12, vertical clip end = 19, board dimension = 10.080]{sugeundaesajeon-cover:top_right_2}{The naïve solution from the peep.}
+
+With 3, Black expands its internal shape a bit beyond the 2-2-2 shape, which guarantees life.
+
+However, there's no reason to be so kind, White will push first, as in Dia. \diaref{sugeundaesajeon-cover:top_right_3}. If you then block, before connecting directly, White will hit the vital point first with 4, and we end up with the 2-2-2 once again.
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/7.sgf, board size = 19, horizontal clip start = 7, horizontal clip end = 19, vertical clip start = 12, vertical clip end = 19, board dimension = 10.080]{sugeundaesajeon-cover:top_right_3}{White pushes first. If Black accepts it, we go back to the 2-2-2 shape.}
+
+Note that Black can't cut through directly, otherwise White will connect underneath:
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/8.sgf, board size = 19, horizontal clip start = 7, horizontal clip end = 19, vertical clip start = 12, vertical clip end = 19, board dimension = 10.080]{sugeundaesajeon-cover:top_right_7}{Black cuts through, but White connects underneath.}
+
+Now we finally get to the crux of the problem actually, the reason I chose this specific tsumego. Can you apply 1-2-3 reading here?
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/9.sgf, board size = 19, horizontal clip start = 7, horizontal clip end = 19, vertical clip start = 12, vertical clip end = 19, board dimension = 10.080]{sugeundaesajeon-cover:top_right_4}{Black 3, the key move.}
+
+White has no choice but to connect, since the corner is even bigger than the side kill. And then Black can finally reach the 2-2-3 shape and live.
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/10.sgf, board size = 19, horizontal clip start = 7, horizontal clip end = 19, vertical clip start = 12, vertical clip end = 19, board dimension = 10.080]{sugeundaesajeon-cover:top_right_5}{The correct solution to the top-right tsumego.}
+
+\subsection*{Bottom-Left}
+
+This problem's solution I couldn't see coming at all. But I've tried it on some of my friends, and the results were surprising. Are you able to find the brilliant move here?
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/11.sgf, board size = 19, horizontal clip start = 1, horizontal clip end = 11, vertical clip start = 1, vertical clip end = 10, board dimension = 10.080]{sugeundaesajeon-cover:bottom_left}{The bottom-left problem. That's problem Q-47,736\srcnote{https://www.101weiqi.com/q/47736/} on 101weiqi.}
+
+The variation attempts for this problem are a very good way of improving your skills as well.
+
+For example, if you try the typical ko shape in the corner:
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/12.sgf, board size = 19, horizontal clip start = 1, horizontal clip end = 11, vertical clip start = 1, vertical clip end = 10, board dimension = 10.080]{sugeundaesajeon-cover:bottom_left_1}{Trying out a typical kosumi tesuji in the corner won't work for Black.}
+
+It looks like it works, but, nope, it doesn't. White 8 in Dia. \diaref{sugeundaesajeon-cover:bottom_left_1}~guarantees Black can't play at A.
+
+White needs to be careful about how to kill. If White tries a more direct liberty reduction instead, as in Dia. \diaref{sugeundaesajeon-cover:bottom_left_2}, we get a ko.
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/13.sgf, board size = 19, horizontal clip start = 1, horizontal clip end = 11, vertical clip start = 1, vertical clip end = 10, board dimension = 10.080]{sugeundaesajeon-cover:bottom_left_2}{A more direct liberty reduction allows Black to create a ko.}
+
+The correct solution to this problem is extending the liberties with an empty triangle while allowing for life in the corner:
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/14.sgf, board size = 19, horizontal clip start = 1, horizontal clip end = 11, vertical clip start = 1, vertical clip end = 10, board dimension = 10.080]{sugeundaesajeon-cover:bottom_left_3}{Black creates miai between A and B.}
+
+If White plays A in Dia. \diaref{sugeundaesajeon-cover:bottom_left_3}, Black captures the C stones by cutting at B. And, if White connects at B, Black simply lives:
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/15.sgf, board size = 19, horizontal clip start = 1, horizontal clip end = 11, vertical clip start = 1, vertical clip end = 10, board dimension = 10.080]{sugeundaesajeon-cover:bottom_left_4}{Black lives in the corner.}
+
+However, that's not actually the 100\% correct solution. White still has an ace up its sleeve --- which isn't covered on the encyclopedia's answer nor on 101weiqi!
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/16.sgf, board size = 19, horizontal clip start = 1, horizontal clip end = 11, vertical clip start = 1, vertical clip end = 10, board dimension = 10.080]{sugeundaesajeon-cover:bottom_left_5}{White creates a desperate ko in the corner to capture everything. White could also have started the ko by first playing at 6.}
+
+With the brilliant move of White 2, we reach a ko. But White should be careful, since failing here means a bigger loss overall, this is the type of ko you should only trigger if there's no other way of winning the game.
+
+That position might look a bit esoteric, but it could come up, for instance, from a common 3-3 invasion against a ``4-4 + keima'' enclosure:
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/17.sgf, board size = 19, horizontal clip start = 9, horizontal clip end = 19, vertical clip start = 9, vertical clip end = 19, board dimension = 10.080]{sugeundaesajeon-cover:bottom_left_6}{White uses the same tesuji to survive in a 3-3 invasion against a ``4-4 + keima'' enclosure.}
+
+This last situation was covered at the end of an outstanding invasion lecture by Inseong Hwang 8d EGF\srcnote{https://youtu.be/bLn4UsbjdWA}.
+
+\embedCitation{Video}{Top 5 Biggest Blunders In Go!}{https://www.youtube.com/watch?v=bLn4UsbjdWA}
+
+\subsection*{Bottom-Right}
+
+I believe there are 3 possible answers for the first move in this tsumego, but 2 of them lose a bit at least.
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/18.sgf, board size = 19, horizontal clip start = 8, horizontal clip end = 19, vertical clip start = 1, vertical clip end = 12, board dimension = 10.080]{sugeundaesajeon-cover:bottom_right}{The bottom-right problem. That's Q-45,803\srcnote{https://www.101weiqi.com/q/45803/} on 101weiqi.}
+
+The key here is to notice how short on liberties White's stones are. They are basically all linked by kosumis, which is usually a type of conditional connection that gets squeezed and turned into empty triangles very easily.
+
+In that sense, if White tries to resist the squeeze, it simply dies:
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/19.sgf, board size = 19, horizontal clip start = 8, horizontal clip end = 19, vertical clip start = 1, vertical clip end = 12, board dimension = 10.080]{sugeundaesajeon-cover:bottom_right_1}{Containing Black's exit is just not possible.}
+
+Despite Black 1 on Dia. \diaref{sugeundaesajeon-cover:bottom_right_1}~being the book's solution, that's not what AI recommends\srcnote{https://ai-sensei.com/game/wCbiGfZSh7TjX5eXM8TDgvMzi5u2/29fa2461-a0af-41bc-bcf2-5aba607269bf}. Playing the atari first is the optimal solution because otherwise White will prevent it in order to cut the 3 black stones on the side with a slightly cleaner shape, as in Dia. \diaref{sugeundaesajeon-cover:bottom_right_4}.
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/20.sgf, board size = 19, horizontal clip start = 8, horizontal clip end = 19, vertical clip start = 1, vertical clip end = 12, board dimension = 10.080]{sugeundaesajeon-cover:bottom_right_4}{White accepts Black's escape, but switches to capturing the stones on the side.}
+
+After the atari, if White keeps resisting, we will eventually reach Dia. \diaref{sugeundaesajeon-cover:bottom_right_1}. And, if White addresses the elephant in the room, Black can capture the corner by using the tesuji at 5:
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/21.sgf, board size = 19, horizontal clip start = 8, horizontal clip end = 19, vertical clip start = 1, vertical clip end = 12, board dimension = 10.080]{sugeundaesajeon-cover:bottom_right_2}{Preventing Black's exit ends up with the corner being captured.}
+
+White could try to create a totally unplayable ko with 2 in Dia. \diaref{sugeundaesajeon-cover:bottom_right_3}, nonetheless Black will still have the option of simply reverting to everything collapsing:
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/22.sgf, board size = 19, horizontal clip start = 8, horizontal clip end = 19, vertical clip start = 1, vertical clip end = 12, board dimension = 10.080]{sugeundaesajeon-cover:bottom_right_3}{White tries to resist with an unplayable ko, but Black could revert things back if White keeps on resisting to the max.}
+
+Starting with a throw-in in order to create a shortage of liberties or ko is another possible solution in the sense that it works to escape. But White will be more than ok about it because, once again, it can fix the corner while also capturing Black's stones on the side:
+
+\goDiagram[path = \sgfPath/sugeundaesajeon_cover/23.sgf, board size = 19, horizontal clip start = 8, horizontal clip end = 19, vertical clip start = 1, vertical clip end = 12, board dimension = 10.080]{sugeundaesajeon-cover:bottom_right_5}{Black breaks out, and White gets some compensation with the bottom capture.}
+
+\section*{Outro}
+
+So, what do you think about this problem selection? Do you have others you find better? Leave them in the comments!
+
+\articleReferences

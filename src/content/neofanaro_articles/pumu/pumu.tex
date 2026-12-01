@@ -1,0 +1,61 @@
+% Transcribed from https://neofanaro.io/articles/pumu
+\articleChapter{PUMU 璞木, and Customizing Fox and OGS Board and Stones}{PUMU , and Customizing Fox and OGS Board and Stones}{pumu}{2026-07-25}
+
+\embedCitation{Video}{PUMU 璞木, and Customizing Fox and OGS Board and Stones}{https://www.youtube.com/watch?v=MSvIstLgX34}
+
+\begin{quote}
+PUMU is offering a discount code, check the video description for more!
+
+\end{quote}
+
+Recently, I was going through r/baduk on Reddit\srcnote{https://www.reddit.com/r/baduk/} when I saw an interesting dark theme for gobans which reminded me of my Sabaki Theme Collection\srcnote{https://github.com/FanaroEngineering/fanaro_sabaki_theme_collection}, a repo I created in a couple of days many years ago for learning how to customize the theming for the editor Sabaki\srcnote{https://sabaki.yichuanshen.de/}. After posting a comment about that repo, the user behind the Patreon creator PUMU 璞木\srcnote{https://www.patreon.com/c/GoSkins/home} reached out to me to share his work and ask me for recommendations about how to port his themes to Sabaki.
+
+\articleImage{pumu/images/pumu_patreon.png}{6.72cm}{0.126cm}{PUMU 璞木 on Patreon}
+
+I was quite surprised by not only the fact that he has a catalog with dozens of themes but that PUMU seems to be present on many of the most popular Go streams on Twitch.
+
+\articleImage{pumu/images/pumu_glass_kiri.png}{6.32cm}{0.126cm}{PUMU's ``Glass Kiri'' theme}
+
+\articleImage{pumu/images/pumu_kaya_1.png}{6.32cm}{0.126cm}{PUMU's ``Kaya 01'' theme}
+
+\section*{Customizing Fox}
+
+Before knowing PUMU, I wasn't aware it was possible to customize Fox's board and stones themes. It actually isn't. Not through its interface at least. However, there's a way to hack into it. PUMU shares charts on his Patreon page guiding users with the process. On Windows, what you need to do is:
+
+\begin{enumerate}
+\item Find where in the \texttt{Program Files (x86)}~folder your \texttt{foxwq}~is installed;
+\item Replace the \texttt{badukpan4.png}, \texttt{badukpan4old.png}, \texttt{whiteStone.png}~and \texttt{blackStone.png}~files in the \texttt{Images}~folder with the new image assets --- do make sure you don't lose the original assets, just in case.
+\end{enumerate}
+
+\section*{Customizing Sabaki}
+
+If you're curious about how to package his themes for use in Sabaki, I suggest you use one of my themes on my Sabaki Theme Collection\srcnote{https://github.com/FanaroEngineering/fanaro_sabaki_theme_collection/tree/master/Bluish\%20Purple\%20Squared} as reference. In short, the CSS code is gonna look like this:
+
+\begin{verbatim}
+sabakiCss
+\end{verbatim}
+
+You will then mostly only need to replace the image URLs, and then package everything into an \texttt{.asar}~file.
+
+\articleImage{pumu/images/bluish_purple_squared.png}{6.32cm}{0.126cm}{My ``Bluish Purple Square'' Sabaki theme from the code above.}
+
+\articleImage{pumu/images/fire_and_ice.png}{6.32cm}{0.126cm}{My ``Fire and Ice'' theme.}
+
+\section*{Customizing OGS}
+
+OGS is probably the easiest platform to customize. Just click on your username on the top-right and you will be met with many presets already.
+
+If you wanna go any further, click on ``More Options'' and you're gonna have URL links available for customizing the board and stones. And, just like Sabaki, you can even customize the grid's color.
+
+\articleImage{pumu/images/ogs_desert_theme.png}{6.32cm}{0.126cm}{My OGS ``Desert'' theme.}
+
+\articleImage{pumu/images/ogs_pistacchio_theme.png}{6.32cm}{0.126cm}{My OGS ``Pistacchio'' theme.}
+
+My two favorite OGS themes in the past 5 years have been the ``Desert'' and the ``Pistacchio'', which I adapted from these two OGS Forum threads:
+
+\begin{itemize}
+\item Board Backgrounds\srcnote{https://forums.online-go.com/t/board-backgrounds-library/29388/90?u=psygo}
+\item Custom Boards\srcnote{https://forums.online-go.com/t/custom-boards/28358/40}
+\end{itemize}
+
+\articleReferences

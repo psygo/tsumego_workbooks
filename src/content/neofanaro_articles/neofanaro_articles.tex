@@ -1,0 +1,307 @@
+\documentclass[11pt,openany,twoside]{book}
+
+% Amazon KDP print-on-demand trim size: 15 cm x 21 cm.
+\usepackage[
+  paperwidth    = 150mm,
+  paperheight   = 210mm,
+  inner         = 20mm,
+  outer         = 15mm,
+  top           = 20mm,
+  bottom        = 28mm,
+  footskip      = 14mm,
+]{geometry}
+
+\usepackage[
+  colorlinks,
+  allcolors   = black,
+  pdfsubject  = {Go;\ Baduk;\ Weiqi},
+  pdftitle    = {Baduk\ Articles},
+  pdfauthor   = {Philippe\ Fanaro},
+  pdfkeywords = {Go;\ Baduk;\ Weiqi;\ Articles},
+  pdfproducer = {LaTeX},
+  pdfcreator  = {lualatex},
+  bookmarksnumbered,
+]{hyperref}
+
+\def\repoPath{/Users/phili/Code/Go/tsumego_workbooks/src}
+
+% config.sty loads babel for Portuguese; this book is in English.
+\PassOptionsToPackage{main=english}{babel}
+\usepackage{\repoPath/config}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amssymb}
+\usepackage{luatexja-ruby}
+
+% ----------------------------------------------------------
+% Text Config
+
+\linespread{1.2}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\sloppy
+
+% ----------------------------------------------------------
+% Page Layout
+%
+% config.sty sizes the headers, footers and titles for an A4 page; those are
+% too large for a 15 x 21 cm one.
+
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{9mm}
+
+\fancyhead{}
+\fancyhead[LE,RO]{\fontsize{11pt}{12pt}\selectfont\thepage}
+\fancyhead[LO,RE]{\fontsize{10pt}{12pt}\selectfont\slshape\nouppercase\leftmark}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\fontsize{11pt}{12pt}\selectfont\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\fontsize{22pt}{26pt}\selectfont}
+  {\thechapter}
+  {12pt}
+  {\fontsize{22pt}{26pt}\selectfont}
+\titlespacing*{\chapter}{0pt}{0pt}{16pt}
+
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14pt}{16pt}\selectfont}{}{0pt}{}
+\titleformat{\subsection}
+  {\normalfont\bfseries\itshape\fontsize{12pt}{14pt}\selectfont}{}{0pt}{}
+
+\titlecontents{chapter}
+  [1.5em]
+  {\addvspace{0.3cm}}
+  {\bfseries\fontsize{12pt}{14pt}\selectfont\contentslabel{1.5em}}
+  {\bfseries\fontsize{12pt}{14pt}\selectfont}
+  {\titlerule*[0.5pc]{.}\bfseries\fontsize{12pt}{14pt}\selectfont\contentspage}
+
+% ----------------------------------------------------------
+% Citations
+%
+% Every link and embed in an article becomes a numbered citation, and each
+% chapter lists its own at its end (the counter restarts at each chapter).
+
+\newcounter{srcnote}[chapter]
+\newcommand{\srcnote}[1]{%
+  \refstepcounter{srcnote}%
+  \hyperlink{srcnote.\thechapter.\thesrcnote}{\textsuperscript{[\thesrcnote]}}%
+  \expandafter\gdef\csname srcnote@\thechapter @\thesrcnote\endcsname{#1}%
+}
+
+\newcommand{\articleReferences}{%
+  \ifnum\value{srcnote}>0
+    % Push the list to the bottom of the chapter's last page. The heading is
+    % plain text instead of \section* because that one adds a page-break
+    % penalty that would split it from the fill glue.
+    \par\vspace*{\fill}\nopagebreak[4]
+    \noindent{\normalfont\bfseries\fontsize{14pt}{16pt}\selectfont References}\par\nopagebreak[4]
+    \vspace{0.4em}
+    {%
+      \footnotesize
+      \setlength{\parskip}{0.2em}%
+      \foreach \i in {1,...,\thesrcnote}{%
+        \par\noindent\hangindent=1.9em\hangafter=1
+        \hypertarget{srcnote.\thechapter.\i}{}\makebox[1.9em][l]{[\i]}\expandafter\url\expandafter{\csname srcnote@\thechapter @\i\endcsname}%
+      }\par
+    }%
+  \fi
+}
+
+% An embed (video, PDF...) can't be shown in print, so it's cited instead.
+\newcommand{\embedCitation}[3]{%
+  \par\vspace{0.3em}%
+  \begin{center}\emph{#1: #2}\srcnote{#3}\end{center}%
+  \par\vspace{0.3em}%
+}
+
+% ----------------------------------------------------------
+% Article Helpers
+
+\newcommand{\sgfPath}{\repoPath/sgf/neofanaro_articles}
+\newcommand{\articlesPath}{\repoPath/content/neofanaro_articles}
+
+\newcommand{\articleDivider}{%
+  \par\vspace{0.5em}%
+  \noindent\hfil\rule{0.3\linewidth}{0.4pt}\hfil\par%
+  \vspace{0.5em}%
+}
+
+\newcommand{\monthName}[1]{%
+  \ifcase#1\or January\or February\or March\or April\or May\or June\or
+  July\or August\or September\or October\or November\or December\fi}
+
+\def\formatDate#1-#2-#3\relax{\monthName{#2} \number#3, #1}
+
+% #1: title; #2: title for the PDF bookmark; #3: path on neofanaro.io;
+% #4: publication date (YYYY-MM-DD)
+\newcommand{\articleChapter}[4]{%
+  \chapter[\texorpdfstring{#1}{#2}]{\texorpdfstring{#1}{#2}}%
+  \vspace{-0.5em}%
+  {\fontsize{13pt}{15pt}\selectfont\itshape\formatDate#4\relax\par}%
+  \vspace{0.75em}%
+}
+
+% Diagrams are numbered per article ("Dia. 1.", ...), like on the website.
+\newcounter{dia}[chapter]
+\renewcommand{\thedia}{\arabic{dia}}
+\newcommand{\diaref}[1]{\ref{#1}}
+
+\pgfkeys{%
+  /phili/articleDiagram/.cd,
+    path/.store in                  = \diagramPath,
+    path                            = ,
+    board dimension/.store in       = \diagramDimension,
+    board dimension                 = 10,
+    board size/.store in            = \diagramBoardSize,
+    board size                      = 19,
+    horizontal clip start/.store in = \diagramHorStart,
+    horizontal clip start           = -1,
+    horizontal clip end/.store in   = \diagramHorEnd,
+    horizontal clip end             = -1,
+    vertical clip start/.store in   = \diagramVerStart,
+    vertical clip start             = -1,
+    vertical clip end/.store in     = \diagramVerEnd,
+    vertical clip end               = -1,
+}
+
+% The goban package draws a dotted diagonal split line; hide it.
+\tikzset{hiddenSplit/.style = {draw = none}}
+
+\newcommand{\articleDiagram}[1][]{%
+  \pgfkeys{/phili/articleDiagram/.cd, #1}%
+  \begin{goban}[board dimension       = \diagramDimension,
+                board size            = \diagramBoardSize,
+                scale                 = 1,
+                outline line width    = 0.55mm,
+                split line style      = hiddenSplit,
+                horizontal clip start = \diagramHorStart,
+                horizontal clip end   = \diagramHorEnd,
+                vertical clip start   = \diagramVerStart,
+                vertical clip end     = \diagramVerEnd]
+    \parseSgfFile{\diagramPath}
+  \end{goban}%
+}
+
+% [options]{label}{legend}
+\newcommand{\goDiagram}[3][]{%
+  \par\vspace{0.5em}%
+  \noindent\begin{minipage}{\linewidth}%
+    \centering
+    \articleDiagram[#1]\par\vspace{0.4em}%
+    \refstepcounter{dia}%
+    \def\diaLabel{#2}\ifx\diaLabel\empty\else\label{#2}\fi
+    \begin{minipage}{0.92\linewidth}%
+      \footnotesize\raggedright
+      {\color{gray}Dia.~\thedia.}\ #3\par
+    \end{minipage}%
+  \end{minipage}%
+  \par\vspace{0.5em}%
+}
+
+% Diagrams side by side: \goDiagramRow{ \goDiagramCell{width}[options]{label}{legend} ... }
+\newcommand{\goDiagramRow}[1]{%
+  \par\vspace{0.5em}%
+  \noindent\begin{minipage}{\linewidth}\centering #1\end{minipage}%
+  \par\vspace{0.5em}%
+}
+
+\newcommand{\goDiagramCell}[4]{%
+  \begin{minipage}[t]{#1\linewidth}%
+    \centering
+    \articleDiagram[#2]\par\vspace{0.4em}%
+    \refstepcounter{dia}%
+    \def\diaLabel{#3}\ifx\diaLabel\empty\else\label{#3}\fi
+    {\footnotesize\raggedright {\color{gray}Dia.~\thedia.}\ #4\par}%
+  \end{minipage}\hfill%
+}
+
+% [options]{label}{black player}{white player}{legend}
+\newcommand{\goDiagramPlayers}[5][]{%
+  \par\vspace{0.5em}%
+  \noindent\begin{minipage}{\linewidth}%
+    \centering
+    {\footnotesize $\bullet$ #3 \quad $\circ$ #4\par}\vspace{0.3em}%
+    \articleDiagram[#1]\par\vspace{0.4em}%
+    \refstepcounter{dia}%
+    \def\diaLabel{#2}\ifx\diaLabel\empty\else\label{#2}\fi
+    \begin{minipage}{0.92\linewidth}%
+      \footnotesize\raggedright
+      {\color{gray}Dia.~\thedia.}\ #5\par
+    \end{minipage}%
+  \end{minipage}%
+  \par\vspace{0.5em}%
+}
+
+% {path under content/neofanaro_articles}{width}{corner radius}{legend}
+% The corners are rounded like Tailwind's `rounded-*` classes on the website.
+\newsavebox{\articleImageBox}
+\newcommand{\articleImage}[4]{%
+  \par\vspace{0.5em}%
+  \noindent\begin{minipage}{\linewidth}%
+    \centering
+    \sbox{\articleImageBox}{\includegraphics[width=#2,height=0.4\textheight,keepaspectratio]{\articlesPath/#1}}%
+    \begin{tikzpicture}
+      \clip[rounded corners = #3] (0, 0) rectangle (\wd\articleImageBox, \ht\articleImageBox);
+      \node[anchor = south west, inner sep = 0pt] at (0, 0) {\usebox{\articleImageBox}};
+    \end{tikzpicture}\par
+    \def\imgLegend{#4}\ifx\imgLegend\empty\else
+      \vspace{0.3em}%
+      \begin{minipage}{0.92\linewidth}\footnotesize\centering #4\par\end{minipage}%
+    \fi
+  \end{minipage}%
+  \par\vspace{0.5em}%
+}
+
+% ----------------------------------------------------------
+
+\begin{document}
+  \workbookTitlePage[%
+    title  = {%
+      \vspace*{4cm}
+      \fontsize{34}{34}\selectfont
+      \textbf{Baduk Articles}
+      \\
+      \vspace{1cm}
+      \scshape\fontsize{26}{26}\selectfont
+      Philippe Fanaro
+    },
+  ]
+
+  \blankpage
+
+  \frontmatter
+
+  \tableofcontents
+
+  \mainmatter
+
+  \input{post_ai_opening_hierarchy/post_ai_opening_hierarchy}
+  \input{little_knife_god_books/little_knife_god_books}
+  \input{what_is_go_about/what_is_go_about}
+  \input{one_year_in_asia/one_year_in_asia}
+  \input{dowon_pairgo/dowon_pairgo}
+  \input{okaoigo_ai_articles/okaoigo_ai_articles}
+  \input{ing_cup_suicide/ing_cup_suicide}
+  \input{pumu/pumu}
+  \input{sugeundaesajeon/sugeundaesajeon}
+  \input{tewari_delight_2/tewari_delight_2}
+  \input{tennozan_league/tennozan_league}
+  \input{haengma3/haengma3}
+  \input{min_cjk_for_go/min_cjk_for_go}
+  \input{mammoths_jump/mammoths_jump}
+  \input{best_of_fanaroio/best_of_fanaroio}
+  \input{second_brazil_open_2026/second_brazil_open_2026}
+  \input{zhangqi_cheating/zhangqi_cheating}
+  \input{sugeundaesajeon_global/sugeundaesajeon_global}
+  \input{top_blunders/top_blunders}
+  \input{sugeundaesajeon_cover/sugeundaesajeon_cover}
+  \input{kifu_book/kifu_book}
+  \input{wikipedia_timeline/wikipedia_timeline}
+  \input{go_hall_of_fame/go_hall_of_fame}
+\end{document}
