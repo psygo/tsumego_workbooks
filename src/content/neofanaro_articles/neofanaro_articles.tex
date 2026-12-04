@@ -38,8 +38,8 @@
 % Text Config
 
 \linespread{1.2}
-\setlength{\parskip}{0.4em}
-\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.5em} % config.sty loads indentfirst, so first paragraphs too
 \sloppy
 
 % ----------------------------------------------------------
@@ -103,8 +103,10 @@
     \noindent{\normalfont\bfseries\fontsize{14pt}{16pt}\selectfont References}\par\nopagebreak[4]
     \vspace{0.4em}
     {%
-      \footnotesize
+      \small
+      \renewcommand{\UrlFont}{\rmfamily}% same font as the text, not config.sty's sans
       \setlength{\parskip}{0.2em}%
+      \setlength{\parindent}{0pt}%
       \foreach \i in {1,...,\thesrcnote}{%
         \par\noindent\hangindent=1.9em\hangafter=1
         \hypertarget{srcnote.\thechapter.\i}{}\makebox[1.9em][l]{[\i]}\expandafter\url\expandafter{\csname srcnote@\thechapter @\i\endcsname}%
@@ -143,7 +145,7 @@
 \newcommand{\articleChapter}[4]{%
   \chapter[\texorpdfstring{#1}{#2}]{\texorpdfstring{#1}{#2}}%
   \vspace{-0.5em}%
-  {\fontsize{13pt}{15pt}\selectfont\itshape\formatDate#4\relax\par}%
+  {\noindent\fontsize{13pt}{15pt}\selectfont\itshape\formatDate#4\relax\par}%
   \vspace{0.75em}%
 }
 

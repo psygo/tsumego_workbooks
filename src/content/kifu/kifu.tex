@@ -7,9 +7,8 @@
 \usepackage[
   paperheight   = 297mm, 
   paperwidth    = 210mm,
-  bindingoffset = 10mm,
-  left          = 15mm,
-  right         = 20mm,
+  inner         = 27.5mm,
+  outer         = 20mm,
   top           = 20mm,
   bottom        = 22.5mm,
   footskip      = 6mm,
@@ -61,6 +60,7 @@
 
 \newcommand{\kifuNumber}{
   \stepcounter{kifuCounter}
+  \phantomsection\label{kifu:\thekifuCounter}
 
   \noindent
   \begin{tikzpicture}
@@ -127,6 +127,34 @@
   \hrulefill\par
 }
 
+% Index of games, to be filled in by hand. Game numbers match the circled
+% numbers on the game sheets and the page numbers are filled in automatically
+% (via labels, so two LaTeX passes are needed).
+\newcommand{\kifuIndexRow}[1]{%
+  \noindent\hyperref[kifu:#1]{\makebox[2em][l]{#1.}}%
+  \leaders\hrule height 0.4pt depth 0pt\hfill\kern0.6em
+  \makebox[2.2em][r]{\hyperref[kifu:#1]{\pageref{kifu:#1}}}\par
+  \vspace{0.2cm}%
+}
+
+\newcommand{\kifuIndexSection}[3]{%
+  \noindent{\bfseries\fontsize{22pt}{22pt}\selectfont #1}\par
+  \vspace{0.3cm}%
+  \foreach \n in {#2,...,#3}{\kifuIndexRow{\n}}%
+  \vspace{0.1cm}%
+}
+
+\newcommand{\kifuIndex}{%
+  \chapter*{Índice das Partidas}%
+  \addcontentsline{toc}{chapter}{Índice das Partidas}%
+  \markboth{Índice de Partidas}{}%
+  \fontsize{16}{16}\selectfont
+  \setlength{\parindent}{0pt}%
+  \kifuIndexSection{9×9}{1}{25}%
+  \kifuIndexSection{13×13}{26}{50}%
+  \kifuIndexSection{19×19}{51}{150}%
+}
+
 \pgfkeys{%
   /phili/kifuChapterPages/.cd,
     board dimension/.store in       = \kifuBoardDimension,
@@ -186,6 +214,8 @@
 
   \tableofcontents
 
+  \kifuIndex
+
   \input{preface.tex}
   
   \mainmatter
@@ -193,34 +223,34 @@
   \chapter{9×9}
 
   \kifuChapterPages[%
-    board dimension       = 14,
+    board dimension       = 13.8,
     board size            = 9,
     hoshi size            = 0.4,
     coordinates font size = 6.5,
-    horizontal shift      = -0.5cm,
-    iterations            = 25,
+    horizontal shift      = -0.6cm,
+    iterations            = 5,
   ]%
 
   \chapter{13×13}
 
   \kifuChapterPages[%
-    board dimension       = 14.5,
+    board dimension       = 14.4,
     board size            = 13,
     hoshi size            = 0.5,
     coordinates font size = 8.5,
     horizontal shift      = -0.65cm,
-    iterations            = 25,
+    iterations            = 5,
   ]%
 
   \chapter{19×19}
 
   \kifuChapterPages[%
-    board dimension       = 15,
+    board dimension       = 14.8,
     board size            = 19,
     hoshi size            = 0.55,
     coordinates font size = 11,
     horizontal shift      = -0.6cm,
-    iterations            = 100,
+    iterations            = 5,
   ]
 
   \clearpage
