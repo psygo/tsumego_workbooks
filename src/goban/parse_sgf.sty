@@ -87,8 +87,31 @@
   }%
 }
 
+% Free-text properties (C[] comments, GN[] game name) may contain any of the
+% characters \parseSgf splits on --- ( ) / ; : [ ] --- which corrupts the
+% list structure ("listofitems: N is an invalid index"). The diagrams don't
+% use them, so they are removed before parsing.
+\newcommand\sgfBuf{}
+\long\def\sgfAppend#1{%
+  \expandafter\def\expandafter\sgfBuf\expandafter{\sgfBuf#1}}
+\long\def\sgfDropC#1C[#2]#3\sgfEnd{%
+  \sgfAppend{#1}%
+  \ifx\relax#3\relax\else\sgfDropC#3\sgfEnd\fi}
+\long\def\sgfDropGN#1GN[#2]#3\sgfEnd{%
+  \sgfAppend{#1}%
+  \ifx\relax#3\relax\else\sgfDropGN#3\sgfEnd\fi}
+\newcommand\sgfStripFreeText[1]{%
+  \def\sgfBuf{}%
+  \expandafter\sgfDropC#1C[]\sgfEnd
+  \let\sgfTmp\sgfBuf
+  \def\sgfBuf{}%
+  \expandafter\sgfDropGN\sgfTmp GN[]\sgfEnd
+}
+
 % From [this question/answer](https://tex.stackexchange.com/a/726141/64441)
 \newcommand\parseSgfFile[1]{%
   \CatchFileDef{\mysgf}{#1}{}%
-  \parseSgf{\mysgf}% 
+  \sgfStripFreeText{\mysgf}%
+  \let\mysgf\sgfBuf
+  \parseSgf{\mysgf}%
 }
