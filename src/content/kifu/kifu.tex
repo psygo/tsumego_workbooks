@@ -131,7 +131,7 @@
 % numbers on the game sheets and the page numbers are filled in automatically
 % (via labels, so two LaTeX passes are needed).
 \newcommand{\kifuIndexRow}[1]{%
-  \noindent\hyperref[kifu:#1]{\makebox[2em][l]{#1.}}%
+  \noindent\hyperref[kifu:#1]{\makebox[2.2em][r]{#1.}\hspace{0.5em}}%
   \leaders\hrule height 0.4pt depth 0pt\hfill\kern0.6em
   \makebox[2.2em][r]{\hyperref[kifu:#1]{\pageref{kifu:#1}}}\par
   \vspace{0.2cm}%
@@ -228,7 +228,7 @@
     hoshi size            = 0.4,
     coordinates font size = 6.5,
     horizontal shift      = -0.6cm,
-    iterations            = 5,
+    iterations            = 25,
   ]%
 
   \chapter{13×13}
@@ -239,7 +239,7 @@
     hoshi size            = 0.5,
     coordinates font size = 8.5,
     horizontal shift      = -0.65cm,
-    iterations            = 5,
+    iterations            = 25,
   ]%
 
   \chapter{19×19}
@@ -250,7 +250,7 @@
     hoshi size            = 0.55,
     coordinates font size = 11,
     horizontal shift      = -0.6cm,
-    iterations            = 5,
+    iterations            = 100,
   ]
 
   \clearpage

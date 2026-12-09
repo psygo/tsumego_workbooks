@@ -6,19 +6,38 @@
   paperwidth    = 210mm,
   bindingoffset = 10mm,
   left          = 7.5mm,
-  right         = 12.5mm,
+  right         = 15mm,
   top           = 20mm,
-  bottom        = 15mm,
-  footskip      = 4.36mm,
+  bottom        = 22.5mm,
+  footskip      = 6mm,
 ]{geometry}
+
+\usepackage[
+  colorlinks,
+  allcolors   = black,
+  pdfsubject  = {Go;\ Baduk;\ Weiqi},
+  pdftitle    = {Haengma\ 4},
+  pdfauthor   = {Joy\ School;\ Philippe\ Fanaro},
+  pdfkeywords = {Go;\ Baduk;\ Weiqi;\ Tsumegos},
+  pdfproducer = {LaTeX},
+  pdfcreator  = {pdflatex;\ bibtex},
+  bookmarksnumbered,
+]{hyperref}
 
 \def\repoPath{/Users/phili/Code/Go/tsumego_workbooks/src}
 \usepackage{\repoPath/config}
 
 \begin{document}
   \workbookTitlePage[%
-    korean title  = 행마 4,
-    english title = Haengma 4,
+    title  = {%
+      \vspace*{6cm}
+      \fontsize{40}{40}\selectfont
+      \textbf{행마 4}
+      \\
+      \vspace{1.25cm}
+      \scshape\fontsize{36}{36}\selectfont
+      Haengma 4
+    },
   ]
   
   \blankpage
@@ -30,8 +49,8 @@
   \mainmatter
   
   \haengmaChapterGenerator[%
-    chapter name = Change this,
-    path         = {\repoPath/sgf/haengma/haengma_4/1},
-    max problem  = 20,
+    chapter name = 응수하는 방법 (How to respond),
+    path         = {\repoPath/sgf/haengma/haengma_4/as_in_the_book/1},
+    max problem  = 52,
   ]
 \end{document}

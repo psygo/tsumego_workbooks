@@ -1,0 +1,6 @@
+(;GM[1]FF[4]CA[UTF-8]AP[haengma-extract:1]SZ[19]GN[Chapter 5 (수순의 묘 / The subtlety of move order) - Problem 13]C[행마와 맥 4 (Haengma and Maek 4)
+제5장 수순의 묘 — Chapter 5: The subtlety of move order
+문제 13 / Problem 13 (책 63쪽 / book page 63)
+
+흑이 둘 차례입니다. 올바른 수순을 찾아보세요.
+Black to play. Find the correct move order.];B[bc];W[db];B[ic];W[cc];B[jc];W[fc];B[cd];W[gc];B[ed];W[hc];B[fd];W[bd];B[gd];W[id];B[hd];W[ce];B[ld];W[ie];B[gg];W[cf];B[gi];W[ig];B[cj];W[];PL[B]TR[fc][gc][hc]LB[bb:나][dd:가]C[흑 차례 / Black to play])
